@@ -4,499 +4,229 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Password-Protected Research Preview</title>
+  <meta name="theme-color" content="#0a1b26" />
+  <title>RT-Motion TSFM: research preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <style id="gate-styles">
-    :root {
-      --g-bg: #f4f7fb;
-      --g-card: #ffffff;
-      --g-ink: #0f172a;
-      --g-muted: #475569;
-      --g-subtle: #64748b;
-      --g-accent: #0072B2;
-      --g-accent-dark: #064e7c;
-      --g-border: rgba(15, 23, 42, 0.12);
-      --g-danger: #be123c;
-      --g-danger-bg: #ffe4e6;
-      --g-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --g-serif: Georgia, "Times New Roman", serif;
-      --g-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-    }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(0, 114, 178, 0.10), transparent),
-                  var(--g-bg);
-      color: var(--g-ink);
-      font-family: var(--g-sans);
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100svh;
+      background: radial-gradient(110% 70% at 50% 0%, #133447 0%, rgba(19, 52, 71, 0) 60%), #0a1b26;
+      color: #e9f0f4;
+      font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-    .gate-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       padding: 1.5rem;
     }
-    .gate-card {
-      width: 100%;
-      max-width: 470px;
-      background: var(--g-card);
-      border: 1px solid var(--g-border);
-      border-radius: 18px;
-      padding: 2.1rem 2.1rem 1.85rem;
-      box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-    }
-    .gate-card.shake {
-      animation: gateShake 0.34s cubic-bezier(.36,.07,.19,.97) both;
-    }
-    @keyframes gateShake {
-      10%, 90% { transform: translateX(-2px); }
-      20%, 80% { transform: translateX(4px); }
-      30%, 50%, 70% { transform: translateX(-6px); }
-      40%, 60% { transform: translateX(6px); }
-    }
-    .gate-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
-      padding: 0.26rem 0.68rem;
+    .gate { width: 100%; max-width: 440px; }
+    .gate-mark { font-family: "Newsreader", Georgia, serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+    .gate-mark span { color: #56b4e9; }
+    .gate h1 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: clamp(2.4rem, 7vw, 3.25rem); line-height: 1.02; letter-spacing: -0.03em; margin: 2.5rem 0 1rem; }
+    .gate p { margin: 0 0 2rem; color: #a3b6c2; line-height: 1.6; }
+    .gate label { display: block; font-size: 0.875rem; color: #a3b6c2; margin-bottom: 0.5rem; }
+    .gate-row { display: flex; gap: 0.5rem; }
+    .gate input {
+      flex: 1; min-width: 0;
+      font: 500 1.0625rem "IBM Plex Sans", sans-serif;
+      color: #e9f0f4;
+      background: #0f2633;
+      border: 1px solid rgba(214, 232, 242, 0.2);
       border-radius: 999px;
-      background: #e6f2fa;
-      color: var(--g-accent-dark);
-      font-family: var(--g-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
+      padding: 0.8rem 1.2rem;
+      letter-spacing: 0.08em;
+      transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .gate-title {
-      font-family: var(--g-serif);
-      font-size: 1.52rem;
-      line-height: 1.25;
-      margin: 0 0 0.55rem;
-      color: var(--g-ink);
-    }
-    .gate-desc {
-      font-size: 0.91rem;
-      line-height: 1.58;
-      color: var(--g-muted);
-      margin: 0 0 1.35rem;
-    }
-    .gate-label {
-      display: block;
-      font-family: var(--g-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--g-subtle);
-      margin-bottom: 0.42rem;
-    }
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-bottom: 0.95rem;
-    }
-    .gate-input {
-      width: 100%;
-      padding: 0.75rem 4.3rem 0.75rem 0.9rem;
-      border-radius: 10px;
-      border: 1.5px solid rgba(15, 23, 42, 0.18);
-      font-family: var(--g-mono);
-      font-size: 0.98rem;
-      letter-spacing: 0.06em;
-      color: var(--g-ink);
-      background: #f8fafc;
-      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-    .gate-input:focus {
-      outline: none;
-      background: #ffffff;
-      border-color: var(--g-accent);
-      box-shadow: 0 0 0 3px rgba(0, 114, 178, 0.14);
-    }
-    .toggle-pw-btn {
-      position: absolute;
-      right: 0.5rem;
-      padding: 0.32rem 0.58rem;
-      border-radius: 6px;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      background: #ffffff;
-      color: var(--g-muted);
-      font-family: var(--g-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
+    .gate input:focus { outline: none; border-color: #56b4e9; }
+    .gate button {
+      font: 600 1.0625rem "IBM Plex Sans", sans-serif;
+      background: #56b4e9; color: #04131c;
+      border: 0; border-radius: 999px;
+      padding: 0.8rem 1.4rem;
       cursor: pointer;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .toggle-pw-btn:hover {
-      color: var(--g-ink);
-      border-color: rgba(15, 23, 42, 0.28);
-    }
-    .unlock-btn {
-      width: 100%;
-      padding: 0.78rem 1rem;
-      border-radius: 10px;
-      border: none;
-      background: var(--g-accent);
-      color: #ffffff;
-      font-family: var(--g-sans);
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-      box-shadow: 0 4px 12px rgba(0, 114, 178, 0.22);
-    }
-    .unlock-btn:hover:not(:disabled) {
-      background: var(--g-accent-dark);
-    }
-    .unlock-btn:disabled {
-      opacity: 0.68;
-      cursor: progress;
-    }
-    .gate-msg {
-      margin-top: 0.85rem;
-      padding: 0.62rem 0.78rem;
-      border-radius: 8px;
-      font-size: 0.81rem;
-      line-height: 1.45;
-      display: none;
-    }
-    .gate-msg.is-error {
-      display: block;
-      background: var(--g-danger-bg);
-      color: var(--g-danger);
-      border: 1px solid rgba(190, 18, 60, 0.25);
-      font-weight: 500;
-    }
-    .gate-msg.is-info {
-      display: block;
-      background: #f1f5f9;
-      color: var(--g-muted);
-      border: 1px solid var(--g-border);
-    }
-    .gate-foot {
-      margin-top: 1.25rem;
-      padding-top: 0.95rem;
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--g-mono);
-      font-size: 0.69rem;
-      color: var(--g-subtle);
-    }
+    .gate button:hover { background: #7cc6ef; }
+    .gate button:disabled { opacity: 0.6; cursor: progress; }
+    .gate-msg { min-height: 1.5rem; margin-top: 0.9rem; font-size: 0.875rem; color: #a3b6c2; }
+    .gate-msg.is-error { color: #ff9b8a; }
+    .gate.shake { animation: shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+    @media (prefers-reduced-motion: reduce) { .gate.shake { animation: none; } }
   </style>
 </head>
 <body>
-  <div class="gate-wrap" id="gate-wrap">
-    <div class="gate-card" id="gate-card">
-      <div class="gate-badge">🔒 AES-256-GCM · PBKDF2-SHA256</div>
-      <h1 class="gate-title">Password-Protected Research Preview</h1>
-      <p class="gate-desc">
-        Enter Passcode to Unlock Interactive Manuscript Companion. All interactive held-out trajectory replays, benchmark summaries, and manuscript PDFs are encrypted at rest and decrypted locally in your browser via Web Crypto.
-      </p>
-
-      <form id="unlock-form" autocomplete="off">
-        <label class="gate-label" for="passcode-input">Preview Passcode</label>
-        <div class="input-wrap">
-          <input
-            id="passcode-input"
-            class="gate-input"
-            type="password"
-            inputmode="text"
-            placeholder="Enter passcode…"
-            autocomplete="off"
-            spellcheck="false"
-            required
-            autofocus
-          />
-          <button type="button" class="toggle-pw-btn" id="toggle-pw-btn" aria-label="Show passcode">Show</button>
-        </div>
-        <button type="submit" class="unlock-btn" id="unlock-btn">Unlock Interactive Companion &rarr;</button>
-      </form>
-
-      <div id="gate-msg" class="gate-msg" role="alert" aria-live="polite"></div>
-
-      <div class="gate-foot">
-        <span>Client-Side WebCrypto</span>
-        <span>200,000 PBKDF2 Rounds</span>
+  <div class="gate" id="gate">
+    <div class="gate-mark">RT-Motion <span>TSFM</span></div>
+    <h1>Research preview</h1>
+    <p>Interactive companion to a manuscript under review. Enter the passcode you received to open it.</p>
+    <form id="gate-form" autocomplete="off">
+      <label for="gate-input">Passcode</label>
+      <div class="gate-row">
+        <input id="gate-input" type="password" inputmode="text" autocomplete="current-password" required autofocus />
+        <button type="submit" id="gate-btn">Open</button>
       </div>
-    </div>
+      <div class="gate-msg" id="gate-msg" role="status" aria-live="polite"></div>
+    </form>
   </div>
 
   <script>
   (function () {
     "use strict";
+    var SESSION_KEY = "rt_motion_tsfm_aes_v2";
+    var enc = new TextEncoder();
+    var dec = new TextDecoder();
+    var form = document.getElementById("gate-form");
+    var input = document.getElementById("gate-input");
+    var btn = document.getElementById("gate-btn");
+    var msg = document.getElementById("gate-msg");
+    var gate = document.getElementById("gate");
 
-    const SESSION_KEY = "rt_motion_tsfm_aes_v1";
-    const enc = new TextEncoder();
-    const dec = new TextDecoder();
-
-    const form = document.getElementById("unlock-form");
-    const input = document.getElementById("passcode-input");
-    const toggleBtn = document.getElementById("toggle-pw-btn");
-    const unlockBtn = document.getElementById("unlock-btn");
-    const msgBox = document.getElementById("gate-msg");
-    const card = document.getElementById("gate-card");
-
-    // Prefetch encrypted primary bundle immediately so Enter unlock is near-instant
-    let payloadEnvelopePromise = fetch("./payload.enc.json", { cache: "no-cache" }).then((r) => {
-      if (!r.ok) throw new Error("Failed to load encrypted bundle (" + r.status + ")");
+    var envelope = fetch("./payload.enc.json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("payload " + r.status);
       return r.json();
     });
 
     function b64ToBytes(b64) {
-      const bin = atob(b64);
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return arr;
+      var bin = atob(b64), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
     }
-
     function bytesToB64(bytes) {
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
+      var s = "";
+      for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s);
+    }
+    function status(text, isError) {
+      msg.textContent = text;
+      msg.className = "gate-msg" + (isError ? " is-error" : "");
     }
 
-    function showStatus(text, kind) {
-      msgBox.textContent = text;
-      msgBox.className = "gate-msg " + (kind === "error" ? "is-error" : "is-info");
-    }
-
-    toggleBtn.addEventListener("click", () => {
-      const hidden = input.type === "password";
-      input.type = hidden ? "text" : "password";
-      toggleBtn.textContent = hidden ? "Hide" : "Show";
-      toggleBtn.setAttribute("aria-label", hidden ? "Hide passcode" : "Show passcode");
-      input.focus();
-    });
-
-    async function deriveRawKeyBytes(passcode, saltBytes, iterations) {
-      const keyMaterial = await crypto.subtle.importKey(
-        "raw",
-        enc.encode(passcode),
-        "PBKDF2",
-        false,
-        ["deriveBits"]
-      );
-      const bits = await crypto.subtle.deriveBits(
-        {
-          name: "PBKDF2",
-          salt: saltBytes,
-          iterations: iterations,
-          hash: "SHA-256",
-        },
-        keyMaterial,
-        256
-      );
+    async function deriveKey(pass, salt, iter) {
+      var material = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
+      var bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" }, material, 256);
       return new Uint8Array(bits);
     }
-
-    async function importAesKey(rawKeyBytes) {
-      return crypto.subtle.importKey("raw", rawKeyBytes, { name: "AES-GCM" }, false, ["decrypt"]);
+    function importKey(raw) {
+      return crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["decrypt"]);
     }
-
-    async function decryptEnvelope(aesKey, envelope) {
-      const iv = b64ToBytes(envelope.iv);
-      const ct = b64ToBytes(envelope.ct);
-      const aad = enc.encode(envelope.aad);
-      const plainBuf = await crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: iv, additionalData: aad },
-        aesKey,
-        ct
+    async function decrypt(key, env) {
+      var plain = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(env.iv), additionalData: enc.encode(env.aad) },
+        key,
+        b64ToBytes(env.ct)
       );
-      return new Uint8Array(plainBuf);
+      return new Uint8Array(plain);
     }
 
-    function wireDownloadMap(downloadMap, createdBlobUrls) {
-      if (!downloadMap) return;
-      Object.keys(downloadMap).forEach((hrefKey) => {
-        const item = downloadMap[hrefKey];
-        const bytes = item.encoding === "base64" ? b64ToBytes(item.content) : enc.encode(item.content);
-        const blob = new Blob([bytes], { type: item.mime });
-        const blobUrl = URL.createObjectURL(blob);
-        createdBlobUrls.push(blobUrl);
-        document.querySelectorAll('a[href="' + hrefKey + '"], a[data-enc-href="' + hrefKey + '"]').forEach((a) => {
-          a.setAttribute("data-enc-href", hrefKey);
-          a.setAttribute("data-enc-ready", "1");
-          a.href = blobUrl;
-          a.setAttribute("download", item.filename);
-          a.removeAttribute("target");
-        });
-      });
-    }
-
-    async function mountUnlockedApp(payload, aesKey) {
-      const createdBlobUrls = [];
-
-      // 1. Set page title & replace styles
+    function mount(payload, key) {
+      var blobUrls = [];
       document.title = payload.title;
-      const styleEl = document.createElement("style");
-      styleEl.id = "unlocked-app-styles";
-      styleEl.textContent = payload.stylesCss;
-      document.head.appendChild(styleEl);
-
-      // 2. Inject full application body markup & remove gate stylesheet
+      var style = document.createElement("style");
+      style.textContent = payload.stylesCss;
+      document.head.appendChild(style);
+      document.body.removeAttribute("style");
       document.body.innerHTML = payload.bodyHtml;
-      const gateStyle = document.getElementById("gate-styles");
-      if (gateStyle) gateStyle.remove();
+      var gs = document.getElementById("gate-styles");
+      if (gs) gs.remove();
 
-      // 3. Add a clean "Lock" button to the top navigation bar
-      const navActions = document.querySelector(".nav-actions, .topbar-links, .top-nav-links, header nav, .site-nav");
-      if (navActions) {
-        const lockBtn = document.createElement("button");
-        lockBtn.type = "button";
-        lockBtn.id = "lock-site-btn";
-        lockBtn.className = "btn btn-outline btn-sm lock-site-btn";
-        lockBtn.title = "Clear session key and re-lock preview";
-        lockBtn.textContent = "🔒 Lock";
-        lockBtn.style.cssText = "padding:0.28rem 0.62rem;border-radius:999px;border:1px solid rgba(15,23,42,0.18);background:#fff;color:#334155;font-size:0.78rem;font-weight:600;cursor:pointer;margin-left:0.35rem;";
-        lockBtn.addEventListener("click", () => {
-          try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
-          createdBlobUrls.forEach((u) => URL.revokeObjectURL(u));
-          window.location.reload();
+      var dataScript = document.createElement("script");
+      dataScript.textContent = payload.dataJs;
+      document.body.appendChild(dataScript);
+
+      function wire(map) {
+        Object.keys(map).forEach(function (asset) {
+          var item = map[asset];
+          var bytes = item.encoding === "base64" ? b64ToBytes(item.content) : enc.encode(item.content);
+          var url = URL.createObjectURL(new Blob([bytes], { type: item.mime }));
+          blobUrls.push(url);
+          document.querySelectorAll('a[data-asset="' + asset + '"]').forEach(function (a) {
+            a.href = url;
+            a.setAttribute("download", item.filename);
+            a.setAttribute("data-ready", "1");
+          });
         });
-        navActions.appendChild(lockBtn);
       }
 
-      // 4. Wire decrypted Blob URLs onto JSON & source-archive download links
-      wireDownloadMap(payload.downloads, createdBlobUrls);
+      var runtime = {};
+      if (window.RT_BENCHMARK_DATA) runtime.benchmark = { filename: "benchmark_data.json", mime: "application/json", encoding: "utf8", content: JSON.stringify(window.RT_BENCHMARK_DATA, null, 1) + "\n" };
+      if (window.RT_TRAJECTORY_DATA) runtime.trajectories = { filename: "trajectories_data.json", mime: "application/json", encoding: "utf8", content: JSON.stringify(window.RT_TRAJECTORY_DATA) + "\n" };
+      wire(runtime);
 
-      // 5. Prepare lazy/background decryption for encrypted downloads (`pdfs.enc.json`: PDFs, fold splits, code tarball)
-      let pdfsDecryptedPromise = null;
-      function ensurePdfsDecrypted() {
-        if (!pdfsDecryptedPromise) {
-          pdfsDecryptedPromise = fetch("./pdfs.enc.json", { cache: "no-cache" })
-            .then((r) => {
-              if (!r.ok) throw new Error("Failed to load encrypted download bundle (" + r.status + ")");
-              return r.json();
-            })
-            .then((pdfEnv) => decryptEnvelope(aesKey, pdfEnv))
-            .then((pdfBytes) => {
-              const pdfMap = JSON.parse(dec.decode(pdfBytes));
-              wireDownloadMap(pdfMap, createdBlobUrls);
-              return pdfMap;
-            });
+      var assetsPromise = null;
+      function loadAssets() {
+        if (!assetsPromise) {
+          assetsPromise = fetch("./assets.enc.json", { cache: "no-cache" })
+            .then(function (r) { if (!r.ok) throw new Error("assets " + r.status); return r.json(); })
+            .then(function (env) { return decrypt(key, env); })
+            .then(function (bytes) { wire(JSON.parse(dec.decode(bytes))); });
         }
-        return pdfsDecryptedPromise;
+        return assetsPromise;
       }
-
-      const lazySelectors = [
-        'a[href^="./assets/pdfs/"]',
-        'a[href="./data/fold_splits_seed20261101.json"]',
-        'a[href="https://github.com/lc82111/rt-motion-tsfm/tree/main/src/tumor_motion_forecasting"]',
-      ].join(", ");
-      const lazyLinks = document.querySelectorAll(lazySelectors);
-      lazyLinks.forEach((a) => {
-        const origHref = a.getAttribute("href");
-        a.setAttribute("data-enc-href", origHref);
-        a.addEventListener("click", async (ev) => {
-          if (a.getAttribute("data-enc-ready") === "1") return;
+      document.querySelectorAll("a[data-asset]").forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          if (a.getAttribute("data-ready") === "1") return;
           ev.preventDefault();
-          try {
-            await ensurePdfsDecrypted();
-            if (a.getAttribute("data-enc-ready") === "1") a.click();
-          } catch (pdfErr) {
-            console.error("Failed to decrypt download bundle:", pdfErr);
-          }
+          loadAssets().then(function () { if (a.getAttribute("data-ready") === "1") a.click(); })
+            .catch(function (err) { console.error("Download bundle failed:", err); });
         });
       });
 
-      // 6. Execute data.js and app.js in global scope so interactive canvases initialize immediately
-      const sData = document.createElement("script");
-      sData.textContent = payload.dataJs;
-      document.body.appendChild(sData);
+      var lock = document.getElementById("lock-btn");
+      if (lock) lock.addEventListener("click", function () {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+        blobUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+        window.location.reload();
+      });
 
-      // 6b. Wire benchmark_data.json & trajectories_data.json directly from in-memory globals
-      //     (avoids duplicating ~126 KB inside payload.enc.json while keeping identical downloads)
-      const runtimeJsonDownloads = {};
-      if (window.RT_BENCHMARK_DATA) {
-        runtimeJsonDownloads["./data/benchmark_data.json"] = {
-          filename: "benchmark_data.json",
-          mime: "application/json",
-          encoding: "utf8",
-          content: JSON.stringify(window.RT_BENCHMARK_DATA) + "\n",
-        };
-      }
-      if (window.RT_TRAJECTORY_DATA) {
-        runtimeJsonDownloads["./data/trajectories_data.json"] = {
-          filename: "trajectories_data.json",
-          mime: "application/json",
-          encoding: "utf8",
-          content: JSON.stringify(window.RT_TRAJECTORY_DATA) + "\n",
-        };
-      }
-      wireDownloadMap(runtimeJsonDownloads, createdBlobUrls);
+      var appScript = document.createElement("script");
+      appScript.textContent = payload.appJs;
+      document.body.appendChild(appScript);
 
-      const sApp = document.createElement("script");
-      sApp.textContent = payload.appJs;
-      document.body.appendChild(sApp);
-
-      // 7. Decrypt PDFs + archive bundle in the background right after UI mount so clicks are instant
-      if (lazyLinks.length > 0) {
-        ensurePdfsDecrypted().catch((pdfErr) => {
-          console.error("Background download bundle decryption failed:", pdfErr);
-        });
-      }
+      loadAssets().catch(function (err) { console.error("Download bundle failed:", err); });
     }
 
-    // Attempt silent auto-unlock if active tab has cached key in sessionStorage
-    (async function trySessionAutoUnlock() {
-      let cachedStr = null;
-      try { cachedStr = sessionStorage.getItem(SESSION_KEY); } catch (_) {}
-      if (!cachedStr) return;
+    async function open(key) {
+      var env = await envelope;
+      var bytes = await decrypt(key, env);
+      mount(JSON.parse(dec.decode(bytes)), key);
+    }
 
+    (async function restore() {
+      var cached = null;
+      try { cached = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch (_) {}
+      if (!cached) return;
       try {
-        showStatus("Restoring unlocked session…", "info");
-        const cached = JSON.parse(cachedStr);
-        const env = await payloadEnvelopePromise;
-        if (cached.salt !== env.salt) {
-          sessionStorage.removeItem(SESSION_KEY);
-          msgBox.className = "gate-msg";
-          return;
-        }
-        const aesKey = await importAesKey(b64ToBytes(cached.k));
-        const plainBytes = await decryptEnvelope(aesKey, env);
-        const payload = JSON.parse(dec.decode(plainBytes));
-        await mountUnlockedApp(payload, aesKey);
+        status("Restoring session\u2026");
+        var env = await envelope;
+        if (cached.salt !== env.salt) throw new Error("stale");
+        await open(await importKey(b64ToBytes(cached.k)));
       } catch (_) {
         try { sessionStorage.removeItem(SESSION_KEY); } catch (_e) {}
-        msgBox.className = "gate-msg";
+        status("");
       }
     })();
 
-    form.addEventListener("submit", async (ev) => {
+    form.addEventListener("submit", async function (ev) {
       ev.preventDefault();
-      const pw = input.value.trim();
-      if (!pw) return;
-
-      unlockBtn.disabled = true;
-      card.classList.remove("shake");
-      showStatus("Deriving 256-bit key (PBKDF2-SHA256) & decrypting…", "info");
-
+      var pass = input.value.trim();
+      if (!pass) return;
+      btn.disabled = true;
+      gate.classList.remove("shake");
+      status("Decrypting\u2026");
       try {
-        const env = await payloadEnvelopePromise;
-        const saltBytes = b64ToBytes(env.salt);
-        const rawKey = await deriveRawKeyBytes(pw, saltBytes, env.iter);
-        const aesKey = await importAesKey(rawKey);
-        const plainBytes = await decryptEnvelope(aesKey, env);
-        const payload = JSON.parse(dec.decode(plainBytes));
-
-        try {
-          sessionStorage.setItem(SESSION_KEY, JSON.stringify({ salt: env.salt, k: bytesToB64(rawKey) }));
-        } catch (_) {}
-
-        await mountUnlockedApp(payload, aesKey);
+        var env = await envelope;
+        var raw = await deriveKey(pass, b64ToBytes(env.salt), env.iter);
+        await open(await importKey(raw));
+        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ salt: env.salt, k: bytesToB64(raw) })); } catch (_) {}
       } catch (err) {
-        unlockBtn.disabled = false;
-        showStatus("Incorrect passcode — AES-256-GCM authentication tag verification failed.", "error");
-        void card.offsetWidth;
-        card.classList.add("shake");
-        input.focus();
+        btn.disabled = false;
+        status("That passcode did not work. Please try again.", true);
+        void gate.offsetWidth;
+        gate.classList.add("shake");
         input.select();
       }
     });
