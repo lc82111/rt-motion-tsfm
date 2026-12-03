@@ -133,6 +133,7 @@
       var gs = document.getElementById("gate-styles");
       if (gs) gs.remove();
 
+      window.RT_GATED = true;
       var dataScript = document.createElement("script");
       dataScript.textContent = payload.dataJs;
       document.body.appendChild(dataScript);
